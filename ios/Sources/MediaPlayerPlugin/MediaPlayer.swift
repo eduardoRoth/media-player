@@ -74,7 +74,7 @@ import AVKit
             call.resolve(["result": false, "method": "setCurrentTime", "message": "Player with playerId \(playerId) not found"])
             return
         }
-        controller.player.seek(to: CMTimeMake(value: Int64(time*1000), timescale: 1000))
+        controller.player.seek(to: CMTimeMake(value: Int64(time*1000), timescale: 1000), toleranceBefore: .zero, toleranceAfter: .zero)
         call.resolve(["result": true, "method": "setCurrentTime", "value": playerId])
     }
     @objc func isPlaying(call: CAPPluginCall, playerId: String) {
